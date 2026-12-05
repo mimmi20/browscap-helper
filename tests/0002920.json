@@ -6763,7 +6763,7 @@
       "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
     },
     "date-first": "2022-12-08",
-    "date-last": "2026-11-23",
+    "date-last": "2026-11-29",
     "sources": {
       "json-files": {
         "date-first": "2022-12-08",
@@ -6771,7 +6771,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2022-12-08",
-        "date-last": "2026-11-23"
+        "date-last": "2026-11-29"
       }
     }
   },
@@ -7863,15 +7863,21 @@
       "user-agent": "Google-Lens"
     },
     "date-first": "2020-01-01",
-    "date-last": "2026-11-24",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2020-01-01",
         "date-last": "2026-11-24"
       },
       "pdo-source(g)": {
-        "date-first": "2020-01-01",
-        "date-last": "2026-11-24"
+        "date-first": [
+          "2020-01-01",
+          "2020-01-01"
+        ],
+        "date-last": [
+          "2026-12-01",
+          "2026-12-01"
+        ]
       }
     }
   },
@@ -13379,7 +13385,7 @@
       "user-agent": "DuckDuckBot-Https/1.1; (+https://duckduckgo.com/duckduckbot)"
     },
     "date-first": "2022-11-20",
-    "date-last": "2022-11-20",
+    "date-last": "2026-11-26",
     "sources": {
       "json-files": {
         "date-first": "2022-11-20",
@@ -13388,6 +13394,10 @@
       "pdo-source(g)": {
         "date-first": "2022-11-20",
         "date-last": "2022-11-20"
+      },
+      "pdo-source(s)": {
+        "date-first": "2022-11-20",
+        "date-last": "2026-11-26"
       }
     }
   },

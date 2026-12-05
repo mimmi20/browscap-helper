@@ -115,6 +115,11 @@ trait FilterHeaderTrait
                     'x-client-device',
                     'x-device-model',
                     'x-device-type',
+                    'startpage-segment',
+                    'startpage-app-version',
+                    'startpage-app-tmt',
+                    'x-webup-bot',
+                    'from',
                 ];
 
                 if (in_array($header, $allowedHeaders, strict: true)) {
@@ -498,7 +503,6 @@ trait FilterHeaderTrait
                     'document',
                     'server-timing',
                     'via',
-                    'from',
                     'origin',
                     'ncp-version',
                     'x-ne-protocol',
@@ -729,6 +733,9 @@ trait FilterHeaderTrait
                     'cf-asn',
                     'x-identity',
                     'x-datacenter',
+                    'startpage-app-houdini',
+                    '-st',
+                    '-sc',
                 ];
 
                 if (in_array($header, $forbiddenHeaders, strict: true)) {

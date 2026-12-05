@@ -6585,8 +6585,14 @@
         "date-last": "2022-03-30"
       },
       "pdo-source(g)": {
-        "date-first": "2022-03-15",
-        "date-last": "2022-03-30"
+        "date-first": [
+          "2022-03-15",
+          "2022-03-15"
+        ],
+        "date-last": [
+          "2022-03-30",
+          "2022-03-30"
+        ]
       }
     }
   },
@@ -8800,7 +8806,7 @@
       "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Safari/537.36"
     },
     "date-first": "2022-07-09",
-    "date-last": "2026-11-16",
+    "date-last": "2026-11-28",
     "sources": {
       "json-files": {
         "date-first": "2022-07-09",
@@ -8808,7 +8814,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2022-07-09",
-        "date-last": "2026-11-16"
+        "date-last": "2026-11-28"
       }
     }
   },
@@ -8881,7 +8887,7 @@
       "user-agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
     },
     "date-first": "2022-03-28",
-    "date-last": "2026-11-23",
+    "date-last": "2026-11-30",
     "sources": {
       "json-files": {
         "date-first": "2022-03-28",
@@ -8890,11 +8896,13 @@
       "pdo-source(g)": {
         "date-first": [
           "2022-03-28",
+          "2022-03-28",
           "2022-03-28"
         ],
         "date-last": [
-          "2026-11-23",
-          "2026-11-23"
+          "2026-11-30",
+          "2026-11-30",
+          "2026-11-30"
         ]
       }
     }

@@ -12931,11 +12931,15 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.6422.60 Safari/537.36"
     },
     "date-first": "2020-01-01",
-    "date-last": "2020-01-01",
+    "date-last": "2026-11-30",
     "sources": {
       "json-files": {
         "date-first": "2020-01-01",
         "date-last": "2020-01-01"
+      },
+      "pdo-source(g)": {
+        "date-first": "2020-01-01",
+        "date-last": "2026-11-30"
       }
     }
   },
@@ -15886,8 +15890,14 @@
         "date-last": "2026-04-12"
       },
       "pdo-source(g)": {
-        "date-first": "2025-11-10",
-        "date-last": "2026-04-12"
+        "date-first": [
+          "2025-11-10",
+          "2025-11-10"
+        ],
+        "date-last": [
+          "2026-04-12",
+          "2026-04-12"
+        ]
       }
     }
   },
@@ -15919,7 +15929,7 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
     },
     "date-first": "2025-10-29",
-    "date-last": "2026-11-20",
+    "date-last": "2026-11-30",
     "sources": {
       "json-files": {
         "date-first": "2025-10-29",
@@ -15927,7 +15937,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2025-10-29",
-        "date-last": "2026-11-20"
+        "date-last": "2026-11-30"
       }
     }
   },
@@ -16006,14 +16016,8 @@
         "date-last": "2025-11-23"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2025-10-23",
-          "2025-10-23"
-        ],
-        "date-last": [
-          "2025-11-23",
-          "2025-11-23"
-        ]
+        "date-first": "2025-10-23",
+        "date-last": "2025-11-23"
       }
     }
   },
@@ -16486,7 +16490,7 @@
       "user-agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36"
     },
     "date-first": "2025-10-25",
-    "date-last": "2026-11-21",
+    "date-last": "2026-11-27",
     "sources": {
       "json-files": {
         "date-first": "2025-10-25",
@@ -16494,7 +16498,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2025-10-25",
-        "date-last": "2026-11-21"
+        "date-last": "2026-11-27"
       }
     }
   }

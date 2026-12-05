@@ -5405,15 +5405,21 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36"
     },
     "date-first": "2026-08-31",
-    "date-last": "2026-11-23",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2026-08-31",
         "date-last": "2026-11-23"
       },
       "pdo-source(g)": {
-        "date-first": "2026-08-31",
-        "date-last": "2026-11-23"
+        "date-first": [
+          "2026-08-31",
+          "2026-08-31"
+        ],
+        "date-last": [
+          "2026-12-01",
+          "2026-12-01"
+        ]
       }
     }
   },
@@ -5649,15 +5655,25 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
     },
     "date-first": "2026-09-12",
-    "date-last": "2026-11-23",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2026-09-12",
         "date-last": "2026-11-23"
       },
       "pdo-source(g)": {
+        "date-first": [
+          "2026-09-12",
+          "2026-09-12"
+        ],
+        "date-last": [
+          "2026-12-01",
+          "2026-12-01"
+        ]
+      },
+      "pdo-source(s)": {
         "date-first": "2026-09-12",
-        "date-last": "2026-11-23"
+        "date-last": "2026-12-01"
       }
     }
   },
@@ -6078,14 +6094,8 @@
         "date-last": "2026-09-21"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-21",
-          "2026-09-21"
-        ],
-        "date-last": [
-          "2026-09-21",
-          "2026-09-21"
-        ]
+        "date-first": "2026-09-21",
+        "date-last": "2026-09-21"
       }
     }
   },
@@ -6279,7 +6289,7 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
     },
     "date-first": "2026-08-26",
-    "date-last": "2026-11-23",
+    "date-last": "2026-11-26",
     "sources": {
       "json-files": {
         "date-first": "2026-08-26",
@@ -6287,7 +6297,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-08-26",
-        "date-last": "2026-11-23"
+        "date-last": "2026-11-26"
       }
     }
   },
@@ -6389,7 +6399,7 @@
       "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
     },
     "date-first": "2026-08-29",
-    "date-last": "2026-11-24",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2026-08-29",
@@ -6401,8 +6411,8 @@
           "2026-08-29"
         ],
         "date-last": [
-          "2026-11-24",
-          "2026-11-24"
+          "2026-12-01",
+          "2026-12-01"
         ]
       }
     }
@@ -6485,7 +6495,7 @@
       "user-agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36"
     },
     "date-first": "2026-09-21",
-    "date-last": "2026-11-17",
+    "date-last": "2026-11-29",
     "sources": {
       "json-files": {
         "date-first": "2026-09-21",
@@ -6493,7 +6503,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-09-21",
-        "date-last": "2026-11-17"
+        "date-last": "2026-11-29"
       }
     }
   },
@@ -6724,21 +6734,15 @@
       "user-agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36"
     },
     "date-first": "2026-09-11",
-    "date-last": "2026-11-22",
+    "date-last": "2026-11-30",
     "sources": {
       "json-files": {
         "date-first": "2026-09-11",
         "date-last": "2026-11-22"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-11",
-          "2026-09-11"
-        ],
-        "date-last": [
-          "2026-11-22",
-          "2026-11-22"
-        ]
+        "date-first": "2026-09-11",
+        "date-last": "2026-11-30"
       }
     }
   },
@@ -6841,21 +6845,15 @@
       "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
     },
     "date-first": "2026-09-05",
-    "date-last": "2026-11-23",
+    "date-last": "2026-11-30",
     "sources": {
       "json-files": {
         "date-first": "2026-09-05",
         "date-last": "2026-11-23"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-05",
-          "2026-09-05"
-        ],
-        "date-last": [
-          "2026-11-23",
-          "2026-11-23"
-        ]
+        "date-first": "2026-09-05",
+        "date-last": "2026-11-30"
       }
     }
   },
@@ -6958,7 +6956,7 @@
       "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36"
     },
     "date-first": "2026-09-09",
-    "date-last": "2026-11-21",
+    "date-last": "2026-11-29",
     "sources": {
       "json-files": {
         "date-first": "2026-09-09",
@@ -6966,7 +6964,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-09-09",
-        "date-last": "2026-11-21"
+        "date-last": "2026-11-29"
       }
     }
   },
@@ -7720,14 +7718,8 @@
         "date-last": "2026-09-22"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-18",
-          "2026-09-18"
-        ],
-        "date-last": [
-          "2026-09-22",
-          "2026-09-22"
-        ]
+        "date-first": "2026-09-18",
+        "date-last": "2026-09-22"
       }
     }
   },
@@ -8305,8 +8297,14 @@
         "date-last": "2026-10-04"
       },
       "pdo-source(g)": {
-        "date-first": "2026-09-19",
-        "date-last": "2026-10-04"
+        "date-first": [
+          "2026-09-19",
+          "2026-09-19"
+        ],
+        "date-last": [
+          "2026-10-04",
+          "2026-10-04"
+        ]
       }
     }
   },
@@ -10887,7 +10885,7 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0"
     },
     "date-first": "2026-08-02",
-    "date-last": "2026-11-20",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2026-08-02",
@@ -10895,7 +10893,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-08-02",
-        "date-last": "2026-11-20"
+        "date-last": "2026-12-01"
       }
     }
   },
@@ -11078,14 +11076,8 @@
         "date-last": "2026-09-18"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-18",
-          "2026-09-18"
-        ],
-        "date-last": [
-          "2026-09-18",
-          "2026-09-18"
-        ]
+        "date-first": "2026-09-18",
+        "date-last": "2026-09-18"
       }
     }
   },
@@ -12015,14 +12007,8 @@
         "date-last": "2026-09-22"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2026-09-17",
-          "2026-09-17"
-        ],
-        "date-last": [
-          "2026-09-22",
-          "2026-09-22"
-        ]
+        "date-first": "2026-09-17",
+        "date-last": "2026-09-22"
       }
     }
   },
@@ -12054,15 +12040,21 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     },
     "date-first": "2026-09-17",
-    "date-last": "2026-11-24",
+    "date-last": "2026-11-27",
     "sources": {
       "json-files": {
         "date-first": "2026-09-17",
         "date-last": "2026-11-24"
       },
       "pdo-source(g)": {
-        "date-first": "2026-09-17",
-        "date-last": "2026-11-24"
+        "date-first": [
+          "2026-09-17",
+          "2026-09-17"
+        ],
+        "date-last": [
+          "2026-11-27",
+          "2026-11-27"
+        ]
       }
     }
   },
@@ -13728,7 +13720,7 @@
       "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15"
     },
     "date-first": "2026-09-17",
-    "date-last": "2026-09-17",
+    "date-last": "2026-11-25",
     "sources": {
       "json-files": {
         "date-first": "2026-09-17",
@@ -13736,7 +13728,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-09-17",
-        "date-last": "2026-09-17"
+        "date-last": "2026-11-25"
       }
     }
   },
@@ -13941,7 +13933,7 @@
       "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
     },
     "date-first": "2026-09-06",
-    "date-last": "2026-11-23",
+    "date-last": "2026-11-25",
     "sources": {
       "json-files": {
         "date-first": "2026-09-06",
@@ -13949,7 +13941,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2026-09-06",
-        "date-last": "2026-11-23"
+        "date-last": "2026-11-25"
       }
     }
   },
@@ -15043,11 +15035,9 @@
       "pdo-source(g)": {
         "date-first": [
           "2026-09-16",
-          "2026-09-16",
           "2026-09-16"
         ],
         "date-last": [
-          "2026-09-30",
           "2026-09-30",
           "2026-09-30"
         ]
