@@ -8753,15 +8753,21 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "date-first": "2023-12-09",
-    "date-last": "2026-11-22",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2023-12-09",
         "date-last": "2026-11-22"
       },
       "pdo-source(g)": {
-        "date-first": "2023-12-09",
-        "date-last": "2026-11-22"
+        "date-first": [
+          "2023-12-09",
+          "2023-12-09"
+        ],
+        "date-last": [
+          "2026-12-01",
+          "2026-12-01"
+        ]
       }
     }
   },
@@ -8887,7 +8893,7 @@
       "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
     },
     "date-first": "2023-11-18",
-    "date-last": "2026-10-30",
+    "date-last": "2026-11-27",
     "sources": {
       "json-files": {
         "date-first": "2023-11-18",
@@ -8895,7 +8901,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2023-11-18",
-        "date-last": "2026-10-30"
+        "date-last": "2026-11-27"
       }
     }
   },
@@ -9203,7 +9209,7 @@
       "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.5993.117 Safari/537.36 FastmailUA/1.0"
     },
     "date-first": "2020-01-01",
-    "date-last": "2026-10-28",
+    "date-last": "2026-11-24",
     "sources": {
       "json-files": {
         "date-first": "2020-01-01",
@@ -9211,7 +9217,7 @@
       },
       "pdo-source(g)": {
         "date-first": "2020-01-01",
-        "date-last": "2026-10-28"
+        "date-last": "2026-11-24"
       }
     }
   },
@@ -10536,7 +10542,7 @@
       "user-agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36"
     },
     "date-first": "2023-11-07",
-    "date-last": "2026-11-24",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2023-11-07",
@@ -10548,9 +10554,13 @@
           "2023-11-07"
         ],
         "date-last": [
-          "2026-11-24",
-          "2026-11-24"
+          "2026-12-01",
+          "2026-12-01"
         ]
+      },
+      "pdo-source(s)": {
+        "date-first": "2023-11-07",
+        "date-last": "2026-12-01"
       }
     }
   },
@@ -11383,21 +11393,15 @@
       "user-agent": "Mozilla/5.0 (Linux x86_64; rv:115.0) Gecko/20100101 Firefox/115.0"
     },
     "date-first": "2025-07-05",
-    "date-last": "2026-11-24",
+    "date-last": "2026-12-01",
     "sources": {
       "json-files": {
         "date-first": "2025-07-05",
         "date-last": "2026-11-24"
       },
       "pdo-source(g)": {
-        "date-first": [
-          "2025-07-05",
-          "2025-07-05"
-        ],
-        "date-last": [
-          "2026-11-24",
-          "2026-11-24"
-        ]
+        "date-first": "2025-07-05",
+        "date-last": "2026-12-01"
       }
     }
   },

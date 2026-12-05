@@ -164,11 +164,11 @@ final class RewriteTestsCommand extends Command
     private const int COMPARE_MATOMO_LOWER_VERSION_MACOS = 12;
 
     /**
-     * last update: 2026-11-25
+     * last update: 2026-12-01
      */
     private const string COMPARE_DATE_START = '2019-01-01';
 
-    private const string COMPARE_DATE_END = '2026-11-30';
+    private const string COMPARE_DATE_END = '2026-12-31';
 
     private const bool COMPARE_ALL = false;
 
@@ -931,7 +931,7 @@ final class RewriteTestsCommand extends Command
 
             $isStatusSkipped   = $testResult->getStatus() === TestResult::STATUS_SKIPPED;
             $isStatusDuplicate = $testResult->getStatus() === TestResult::STATUS_DUPLICATE;
-            $isStatusError     = $testResult->getStatus() === TestResult::STATUS_ERROR || !$result instanceof Result;
+            $isStatusError     = $testResult->getStatus() === TestResult::STATUS_ERROR;
 
             if ($isSkippedBySearch && $isStatusSkipped) {
                 ++$skippedAfterCheck;
@@ -1091,7 +1091,7 @@ final class RewriteTestsCommand extends Command
                 continue;
             }
 
-            if ($isSkippedBySearch && $isStatusError) {
+            if (($isSkippedBySearch && $isStatusError) || !$result instanceof Result) {
                 ++$errors;
 
                 if (!array_key_exists('errors', $resultChecks['general'])) {
