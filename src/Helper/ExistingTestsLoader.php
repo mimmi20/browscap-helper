@@ -157,12 +157,12 @@ final class ExistingTestsLoader
                     $engineManufacturer = Company::unknown;
                 }
 
-                yield $uid => new TestProperties(
+                $testProperties = new TestProperties(
                     result: new Result(
                         headers: $data->getHeaders(),
                         device: new Device(
                             architecture: Architecture::tryFrom($device['architecture'] ?? '')
-                                ?? Architecture::unknown,
+                            ?? Architecture::unknown,
                             deviceName: $device['deviceName'] ?? null,
                             marketingName: $device['marketingName'] ?? null,
                             manufacturer: $deviceManufacturer,
@@ -205,7 +205,11 @@ final class ExistingTestsLoader
                     dateLast: $data->getDateLast(),
                     raw: $data->getRaw(),
                     sourceName: $source->getName(),
-                    sources: [
+                    sources: $data->getSources(),
+                );
+
+                yield $uid => $testProperties->withSources(
+                    [
                         $source->getName() => [
                             'date-first' => $data->getDateFirst(),
                             'date-last' => $data->getDateLast(),

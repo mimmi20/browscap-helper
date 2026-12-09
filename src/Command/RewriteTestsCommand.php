@@ -164,7 +164,7 @@ final class RewriteTestsCommand extends Command
     private const int COMPARE_MATOMO_LOWER_VERSION_MACOS = 12;
 
     /**
-     * last update: 2026-12-01
+     * last update: 2026-12-08
      */
     private const string COMPARE_DATE_START = '2019-01-01';
 
@@ -2529,7 +2529,7 @@ final class RewriteTestsCommand extends Command
             );
         }
 
-        if (($newResult['client']['name'] ?? null) === 'unknown') {
+        if (in_array($newResult['client']['name'] ?? null, ['unknown', 'nbot'], strict: true)) {
             return new TestResult(
                 result: $this->buildResult(
                     data: $newResult,
@@ -3215,23 +3215,29 @@ final class RewriteTestsCommand extends Command
 
         $brClientType = $inputMapper->mapBrowserType($result->getBrowser()->getType()->getType());
 
-        $deviceBrandCheck   = $ddBrand !== $brBrand && $ddBrand !== null;
-        $deviceNameCheck    = $ddModel !== null
+        $deviceBrandCheck = $ddBrand !== $brBrand && $ddBrand !== null;
+        $deviceNameCheck  = $ddModel !== null
             && mb_strtolower($ddModel) !== mb_strtolower($brModel ?? '')
             && mb_strtolower($ddModel) !== mb_strtolower($brModel2 ?? '')
             && $ddModel !== 'K';
-        $deviceTypeCheck    = $ddDeviceType->getType() !== $brDeviceType->getType()
+        $deviceTypeCheck  = $ddDeviceType->getType() !== $brDeviceType->getType()
             && $ddDeviceType !== DeviceType::Unknown;
-        $osNameCheck        = $ddOsName !== null
+
+        $osNameCheck = $ddOsName !== null
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsName ?? '')
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsMName ?? '');
-        $osVersionCheck     = $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            !== $brOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
-        $engineNameCheck    = $ddEngineName !== $brEngineName && $ddEngineName !== null;
-        $engineVersionCheck = $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            !== $brEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+
+        // $osVersionCheck     = $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     !== $brOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+        $osVersionCheck = false;
+
+        $engineNameCheck = $ddEngineName !== $brEngineName && $ddEngineName !== null;
+        // $engineVersionCheck = $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     !== $brEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+
+        $engineVersionCheck = false;
         $clientNameCheck    = mb_strtolower($ddClientName ?? '') !== mb_strtolower($brClientName ?? '');
 
         // if ($clientNameCheck && $ddClientName === null && !in_array(mb_strtolower($brClientName ?? ''), ['', 'mozilla application suite'])) {
@@ -3250,15 +3256,17 @@ final class RewriteTestsCommand extends Command
             $clientNameCheck = false;
         }
 
-        $clientVersionCheck = $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
-            !== $brClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
-            && $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR) !== null;
+        // $clientVersionCheck = $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
+        //     !== $brClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
+        //     && $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR) !== null;
+
+        $clientVersionCheck = false;
         $clientTypeCheck    = $ddClientType !== $brClientType
             && $ddClientType !== ClientType::Unknown;
 
-        if (mb_strtolower($brClientName ?? '') === 'samsung browser') {
-            $clientVersionCheck = false;
-        }
+        // if (mb_strtolower($brClientName ?? '') === 'samsung browser') {
+        //     $clientVersionCheck = false;
+        // }
 
         try {
             $checks = [

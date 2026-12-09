@@ -13,11 +13,14 @@ declare(strict_types = 1);
 
 namespace BrowscapHelper\Entity;
 
+use DateTimeImmutable;
 use UaResult\Result\Result;
+use ValueError;
 
-use function array_merge_recursive;
+use function array_key_exists;
+use function is_string;
 
-final class TestProperties
+final readonly class TestProperties
 {
     /**
      * @param non-empty-string                                                                                    $sourceName
@@ -26,11 +29,11 @@ final class TestProperties
      * @throws void
      */
     public function __construct(
-        private readonly Result $result,
-        private readonly string | null $file,
+        private Result $result,
+        private string | null $file,
         private string | null $dateFirst,
         private string | null $dateLast,
-        private readonly mixed $raw,
+        private mixed $raw,
         private string $sourceName,
         private array $sources,
     ) {
@@ -118,10 +121,7 @@ final class TestProperties
      */
     public function withDateFirst(string $dateFirst): self
     {
-        $cloned            = clone $this;
-        $cloned->dateFirst = $dateFirst;
-
-        return $cloned;
+        return clone ($this, ['dateFirst' => $dateFirst]);
     }
 
     /**
@@ -131,10 +131,7 @@ final class TestProperties
      */
     public function withDateLast(string $dateLast): self
     {
-        $cloned           = clone $this;
-        $cloned->dateLast = $dateLast;
-
-        return $cloned;
+        return clone ($this, ['dateLast' => $dateLast]);
     }
 
     /**
@@ -158,6 +155,70 @@ final class TestProperties
      */
     public function withSources(array $sources): self
     {
-        return clone ($this, ['sources' => array_merge_recursive($this->sources, $sources)]);
+        if ($this->sources === []) {
+            $newSources = $sources;
+        } else {
+            $newSources = $this->sources;
+
+            foreach ($sources as $sourceName => $sourceDates) {
+                if (!array_key_exists($sourceName, $newSources)) {
+                    $newSources[$sourceName] = $sourceDates;
+                } else {
+                    try {
+                        $dateNewFirst
+                            = array_key_exists('date-first', $sourceDates)
+                            && is_string($sourceDates['date-first'])
+                         ? DateTimeImmutable::createFromFormat(
+                             'Y-m-d',
+                             $sourceDates['date-first'],
+                         ) : false;
+
+                        $dateNewLast
+                            = array_key_exists('date-last', $sourceDates)
+                            && is_string($sourceDates['date-last'])
+                         ? DateTimeImmutable::createFromFormat(
+                             'Y-m-d',
+                             $sourceDates['date-last'],
+                         ) : false;
+
+                        $dateOldFirst
+                            = array_key_exists('date-first', $newSources[$sourceName])
+                            && is_string($newSources[$sourceName]['date-first'])
+                         ? DateTimeImmutable::createFromFormat(
+                             'Y-m-d',
+                             $newSources[$sourceName]['date-first'],
+                         ) : false;
+
+                        $dateOldLast
+                            = array_key_exists('date-last', $newSources[$sourceName])
+                            && is_string($newSources[$sourceName]['date-last'])
+                         ? DateTimeImmutable::createFromFormat(
+                             'Y-m-d',
+                             $newSources[$sourceName]['date-last'],
+                         ) : false;
+
+                        if (
+                            $dateNewFirst !== false
+                            && $dateOldFirst !== false
+                            && $dateOldFirst > $dateNewFirst
+                        ) {
+                            $newSources[$sourceName]['date-first'] = $dateNewFirst->format('Y-m-d');
+                        }
+
+                        if (
+                            $dateNewLast !== false
+                            && $dateOldLast !== false
+                            && $dateOldLast < $dateNewLast
+                        ) {
+                            $newSources[$sourceName]['date-last'] = $dateOldLast->format('Y-m-d');
+                        }
+                    } catch (ValueError) {
+                        // do nothing
+                    }
+                }
+            }
+        }
+
+        return clone ($this, ['sources' => $newSources]);
     }
 }
