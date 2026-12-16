@@ -736,6 +736,8 @@ trait FilterHeaderTrait
                     'startpage-app-houdini',
                     '-st',
                     '-sc',
+                    'x-deployment-id',
+                    'x-https',
                 ];
 
                 if (in_array($header, $forbiddenHeaders, strict: true)) {
