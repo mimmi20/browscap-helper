@@ -681,7 +681,7 @@ final class RewriteTestsCommand extends Command
             $isInvalidByHeaders           = $this->hasInvalidHeaders($headers);
             $isInvalidByNormalizedHeaders = $this->hasInvalidHeaders($normalizedHeaders);
 
-            if ($isSkippedBySearch && ($isInvalidByHeaders || $isInvalidByNormalizedHeaders)) {
+            if ($isInvalidByHeaders || $isInvalidByNormalizedHeaders) {
                 ++$skippedInvalidData;
 
                 if (!array_key_exists('skippedInvalidData', $resultChecks['general'])) {
@@ -700,6 +700,10 @@ final class RewriteTestsCommand extends Command
                 }
 
                 ++$resultChecks[(string) $testProperty->getDateLast()]['skippedInvalidData'];
+
+                if (array_key_exists($seachHeader, $integrationTests)) {
+                    unset($integrationTests[$seachHeader]);
+                }
 
                 // if (($headersFromTest['user-agent'] ?? '') === 'PrivacyBrowser/1.0') {
                 //    $output->writeln(messages: '');
@@ -3261,8 +3265,8 @@ final class RewriteTestsCommand extends Command
         //     && $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR) !== null;
 
         $clientVersionCheck = false;
-        $clientTypeCheck    = $ddClientType !== $brClientType
-            && $ddClientType !== ClientType::Unknown;
+        // $clientTypeCheck    = $ddClientType !== $brClientType
+        //    && $ddClientType !== ClientType::Unknown;
 
         // if (mb_strtolower($brClientName ?? '') === 'samsung browser') {
         //     $clientVersionCheck = false;
@@ -3279,7 +3283,7 @@ final class RewriteTestsCommand extends Command
                 '$engineVersionCheck' => !$engineVersionCheck,
                 '$clientNameCheck' => !$clientNameCheck,
                 '$clientVersionCheck' => !$clientVersionCheck,
-                '$clientTypeCheck' => !$clientTypeCheck,
+            //    '$clientTypeCheck' => !$clientTypeCheck,
             ];
         } catch (Throwable $e) {
             $logger->error($e);
@@ -3316,7 +3320,7 @@ final class RewriteTestsCommand extends Command
 
         ++$resultChecks[(string) $testProperties->getDateLast()]['differentFromMatomo'];
 
-        $getMessage = function () use ($output, $checks, $deviceBrandCheck, $deviceNameCheck, $deviceTypeCheck, $osNameCheck, $osVersionCheck, $engineNameCheck, $engineVersionCheck, $clientNameCheck, $clientVersionCheck, $clientTypeCheck, $loopMessage, $result, $headers, $ddModel, $ddBrand, $ddDeviceType, $isBot, $osInfo, $clientInfo, $botInfo, $ddOsName, $ddOsVersion, $ddEngineName, $ddEngineVersion, $ddClientName, $ddClientVersion, $ddClientType, $brModel, $brModel2, $brBrand, $brDeviceType, $brOsName, $brOsMName, $brOsVersion, $brEngineName, $brEngineVersion, $brClientName, $brClientVersion, $brClientType, $logger): string {
+        $getMessage = function () use ($output, $checks, $deviceBrandCheck, $deviceNameCheck, $deviceTypeCheck, $osNameCheck, $osVersionCheck, $engineNameCheck, $engineVersionCheck, $clientNameCheck, $clientVersionCheck, $loopMessage, $result, $headers, $ddModel, $ddBrand, $ddDeviceType, $isBot, $osInfo, $clientInfo, $botInfo, $ddOsName, $ddOsVersion, $ddEngineName, $ddEngineVersion, $ddClientName, $ddClientVersion, $ddClientType, $brModel, $brModel2, $brBrand, $brDeviceType, $brOsName, $brOsMName, $brOsVersion, $brEngineName, $brEngineVersion, $brClientName, $brClientVersion, $brClientType, $logger): string {
             $message        = $loopMessage;
             $someDifference = false;
 
@@ -3408,11 +3412,11 @@ final class RewriteTestsCommand extends Command
                 $someDifference = true;
             }
 
-            if ($clientTypeCheck) {
-                $format10b      = '<fg=green>';
-                $format10d      = '<fg=red>';
-                $someDifference = true;
-            }
+            // if ($clientTypeCheck) {
+            //     $format10b      = '<fg=green>';
+            //     $format10d      = '<fg=red>';
+            //     $someDifference = true;
+            // }
 
             if (!$someDifference) {
                 $output->writeln(messages: '');
@@ -3834,6 +3838,7 @@ final class RewriteTestsCommand extends Command
                     || str_contains($v, '<script')
                     || str_contains($v, '<a ')
                     || str_contains($v, '<textarea')
+                    || str_contains($v, '<h3')
                     || str_contains($v, 'file_put_contents(')
                     || str_contains($v, 'file_get_contents(')
                     || str_contains($v, 'fromcharcode(')
@@ -3892,6 +3897,13 @@ final class RewriteTestsCommand extends Command
                     || str_contains($v, 'data:')
                     || str_contains($v, '-->')
                     || str_contains($v, '/>')
+                    || str_contains($v, 'file:')
+                    || str_contains($v, 'url:')
+                    || str_contains($v, 'netdoc:')
+                    || str_contains($v, 'colgroup:')
+                    || str_contains($v, '../')
+                    || str_contains($v, '+ str(')
+                    || str_contains($v, 'res.send(')
                     || (mb_strlen($v) > 0 && mb_trim($v) === '');
                 // || str_contains($v, '­')
             },
