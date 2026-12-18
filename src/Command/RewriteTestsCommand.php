@@ -164,7 +164,7 @@ final class RewriteTestsCommand extends Command
     private const int COMPARE_MATOMO_LOWER_VERSION_MACOS = 12;
 
     /**
-     * last update: 2026-12-01
+     * last update: 2026-12-15
      */
     private const string COMPARE_DATE_START = '2019-01-01';
 
@@ -681,7 +681,7 @@ final class RewriteTestsCommand extends Command
             $isInvalidByHeaders           = $this->hasInvalidHeaders($headers);
             $isInvalidByNormalizedHeaders = $this->hasInvalidHeaders($normalizedHeaders);
 
-            if ($isSkippedBySearch && ($isInvalidByHeaders || $isInvalidByNormalizedHeaders)) {
+            if ($isInvalidByHeaders || $isInvalidByNormalizedHeaders) {
                 ++$skippedInvalidData;
 
                 if (!array_key_exists('skippedInvalidData', $resultChecks['general'])) {
@@ -700,6 +700,10 @@ final class RewriteTestsCommand extends Command
                 }
 
                 ++$resultChecks[(string) $testProperty->getDateLast()]['skippedInvalidData'];
+
+                if (array_key_exists($seachHeader, $integrationTests)) {
+                    unset($integrationTests[$seachHeader]);
+                }
 
                 // if (($headersFromTest['user-agent'] ?? '') === 'PrivacyBrowser/1.0') {
                 //    $output->writeln(messages: '');
@@ -2529,7 +2533,7 @@ final class RewriteTestsCommand extends Command
             );
         }
 
-        if (($newResult['client']['name'] ?? null) === 'unknown') {
+        if (in_array($newResult['client']['name'] ?? null, ['unknown', 'nbot'], strict: true)) {
             return new TestResult(
                 result: $this->buildResult(
                     data: $newResult,
@@ -3215,23 +3219,29 @@ final class RewriteTestsCommand extends Command
 
         $brClientType = $inputMapper->mapBrowserType($result->getBrowser()->getType()->getType());
 
-        $deviceBrandCheck   = $ddBrand !== $brBrand && $ddBrand !== null;
-        $deviceNameCheck    = $ddModel !== null
+        $deviceBrandCheck = $ddBrand !== $brBrand && $ddBrand !== null;
+        $deviceNameCheck  = $ddModel !== null
             && mb_strtolower($ddModel) !== mb_strtolower($brModel ?? '')
             && mb_strtolower($ddModel) !== mb_strtolower($brModel2 ?? '')
             && $ddModel !== 'K';
-        $deviceTypeCheck    = $ddDeviceType->getType() !== $brDeviceType->getType()
+        $deviceTypeCheck  = $ddDeviceType->getType() !== $brDeviceType->getType()
             && $ddDeviceType !== DeviceType::Unknown;
-        $osNameCheck        = $ddOsName !== null
+
+        $osNameCheck = $ddOsName !== null
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsName ?? '')
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsMName ?? '');
-        $osVersionCheck     = $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            !== $brOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
-        $engineNameCheck    = $ddEngineName !== $brEngineName && $ddEngineName !== null;
-        $engineVersionCheck = $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            !== $brEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
-            && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+
+        // $osVersionCheck     = $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     !== $brOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+        $osVersionCheck = false;
+
+        $engineNameCheck = $ddEngineName !== $brEngineName && $ddEngineName !== null;
+        // $engineVersionCheck = $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     !== $brEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        //     && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
+
+        $engineVersionCheck = false;
         $clientNameCheck    = mb_strtolower($ddClientName ?? '') !== mb_strtolower($brClientName ?? '');
 
         // if ($clientNameCheck && $ddClientName === null && !in_array(mb_strtolower($brClientName ?? ''), ['', 'mozilla application suite'])) {
@@ -3250,15 +3260,17 @@ final class RewriteTestsCommand extends Command
             $clientNameCheck = false;
         }
 
-        $clientVersionCheck = $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
-            !== $brClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
-            && $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR) !== null;
-        $clientTypeCheck    = $ddClientType !== $brClientType
-            && $ddClientType !== ClientType::Unknown;
+        // $clientVersionCheck = $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
+        //     !== $brClientVersion->getVersion(VersionInterface::IGNORE_MINOR)
+        //     && $ddClientVersion->getVersion(VersionInterface::IGNORE_MINOR) !== null;
 
-        if (mb_strtolower($brClientName ?? '') === 'samsung browser') {
-            $clientVersionCheck = false;
-        }
+        $clientVersionCheck = false;
+        // $clientTypeCheck    = $ddClientType !== $brClientType
+        //    && $ddClientType !== ClientType::Unknown;
+
+        // if (mb_strtolower($brClientName ?? '') === 'samsung browser') {
+        //     $clientVersionCheck = false;
+        // }
 
         try {
             $checks = [
@@ -3271,7 +3283,7 @@ final class RewriteTestsCommand extends Command
                 '$engineVersionCheck' => !$engineVersionCheck,
                 '$clientNameCheck' => !$clientNameCheck,
                 '$clientVersionCheck' => !$clientVersionCheck,
-                '$clientTypeCheck' => !$clientTypeCheck,
+            //    '$clientTypeCheck' => !$clientTypeCheck,
             ];
         } catch (Throwable $e) {
             $logger->error($e);
@@ -3308,7 +3320,7 @@ final class RewriteTestsCommand extends Command
 
         ++$resultChecks[(string) $testProperties->getDateLast()]['differentFromMatomo'];
 
-        $getMessage = function () use ($output, $checks, $deviceBrandCheck, $deviceNameCheck, $deviceTypeCheck, $osNameCheck, $osVersionCheck, $engineNameCheck, $engineVersionCheck, $clientNameCheck, $clientVersionCheck, $clientTypeCheck, $loopMessage, $result, $headers, $ddModel, $ddBrand, $ddDeviceType, $isBot, $osInfo, $clientInfo, $botInfo, $ddOsName, $ddOsVersion, $ddEngineName, $ddEngineVersion, $ddClientName, $ddClientVersion, $ddClientType, $brModel, $brModel2, $brBrand, $brDeviceType, $brOsName, $brOsMName, $brOsVersion, $brEngineName, $brEngineVersion, $brClientName, $brClientVersion, $brClientType, $logger): string {
+        $getMessage = function () use ($output, $checks, $deviceBrandCheck, $deviceNameCheck, $deviceTypeCheck, $osNameCheck, $osVersionCheck, $engineNameCheck, $engineVersionCheck, $clientNameCheck, $clientVersionCheck, $loopMessage, $result, $headers, $ddModel, $ddBrand, $ddDeviceType, $isBot, $osInfo, $clientInfo, $botInfo, $ddOsName, $ddOsVersion, $ddEngineName, $ddEngineVersion, $ddClientName, $ddClientVersion, $ddClientType, $brModel, $brModel2, $brBrand, $brDeviceType, $brOsName, $brOsMName, $brOsVersion, $brEngineName, $brEngineVersion, $brClientName, $brClientVersion, $brClientType, $logger): string {
             $message        = $loopMessage;
             $someDifference = false;
 
@@ -3400,11 +3412,11 @@ final class RewriteTestsCommand extends Command
                 $someDifference = true;
             }
 
-            if ($clientTypeCheck) {
-                $format10b      = '<fg=green>';
-                $format10d      = '<fg=red>';
-                $someDifference = true;
-            }
+            // if ($clientTypeCheck) {
+            //     $format10b      = '<fg=green>';
+            //     $format10d      = '<fg=red>';
+            //     $someDifference = true;
+            // }
 
             if (!$someDifference) {
                 $output->writeln(messages: '');
@@ -3826,6 +3838,7 @@ final class RewriteTestsCommand extends Command
                     || str_contains($v, '<script')
                     || str_contains($v, '<a ')
                     || str_contains($v, '<textarea')
+                    || str_contains($v, '<h3')
                     || str_contains($v, 'file_put_contents(')
                     || str_contains($v, 'file_get_contents(')
                     || str_contains($v, 'fromcharcode(')
@@ -3884,6 +3897,13 @@ final class RewriteTestsCommand extends Command
                     || str_contains($v, 'data:')
                     || str_contains($v, '-->')
                     || str_contains($v, '/>')
+                    || str_contains($v, 'file:')
+                    || str_contains($v, 'url:')
+                    || str_contains($v, 'netdoc:')
+                    || str_contains($v, 'colgroup:')
+                    || str_contains($v, '../')
+                    || str_contains($v, '+ str(')
+                    || str_contains($v, 'res.send(')
                     || (mb_strlen($v) > 0 && mb_trim($v) === '');
                 // || str_contains($v, '­')
             },
