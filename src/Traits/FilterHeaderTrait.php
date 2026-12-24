@@ -120,6 +120,9 @@ trait FilterHeaderTrait
                     'startpage-app-tmt',
                     'x-webup-bot',
                     'from',
+                    'x-bot-purpose',
+                    'x-bot-contact',
+                    'signature-agent',
                 ];
 
                 if (in_array($header, $allowedHeaders, strict: true)) {
@@ -578,7 +581,6 @@ trait FilterHeaderTrait
                     'x-firefox-ai',
                     'signature',
                     'signature-input',
-                    'signature-agent',
                     'idempotency-key',
                     'x-timpi-verify',
                     'get',
@@ -738,6 +740,8 @@ trait FilterHeaderTrait
                     '-sc',
                     'x-deployment-id',
                     'x-https',
+                    'x-middleware-rewrite',
+                    'x-no-mitm',
                 ];
 
                 if (in_array($header, $forbiddenHeaders, strict: true)) {
