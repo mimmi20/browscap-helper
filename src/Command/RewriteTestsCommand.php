@@ -3283,7 +3283,7 @@ final class RewriteTestsCommand extends Command
                 '$engineVersionCheck' => !$engineVersionCheck,
                 '$clientNameCheck' => !$clientNameCheck,
                 '$clientVersionCheck' => !$clientVersionCheck,
-            //    '$clientTypeCheck' => !$clientTypeCheck,
+                //    '$clientTypeCheck' => !$clientTypeCheck,
             ];
         } catch (Throwable $e) {
             $logger->error($e);
