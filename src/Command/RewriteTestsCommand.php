@@ -164,7 +164,7 @@ final class RewriteTestsCommand extends Command
     private const int COMPARE_MATOMO_LOWER_VERSION_MACOS = 12;
 
     /**
-     * last update: 2026-12-22
+     * last update: 2026-12-29
      */
     private const string COMPARE_DATE_START = '2019-01-01';
 
@@ -3283,7 +3283,7 @@ final class RewriteTestsCommand extends Command
                 '$engineVersionCheck' => !$engineVersionCheck,
                 '$clientNameCheck' => !$clientNameCheck,
                 '$clientVersionCheck' => !$clientVersionCheck,
-            //    '$clientTypeCheck' => !$clientTypeCheck,
+                //    '$clientTypeCheck' => !$clientTypeCheck,
             ];
         } catch (Throwable $e) {
             $logger->error($e);
