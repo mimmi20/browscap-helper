@@ -28,7 +28,7 @@ use UaBrowserType\Type as ClientType;
 use UaData\Company;
 use UaDeviceType\Type as DeviceType;
 use UaLoader\Exception\NotFoundException;
-use UaResult\Bits\Bits;
+use UaBits\Bits;
 use UaResult\Browser\Browser;
 use UaArchitecture\Architecture;
 use UaResult\Device\Device;
