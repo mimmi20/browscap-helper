@@ -83,7 +83,7 @@ use UaRequest\Header\HeaderInterface;
 use UaRequest\RequestBuilder;
 use UaResult\Bits\Bits;
 use UaResult\Browser\Browser;
-use UaResult\Device\Architecture;
+use UaArchitecture\Architecture;
 use UaResult\Device\Device;
 use UaResult\Device\Display;
 use UaResult\Device\FormFactor;
