@@ -1323,11 +1323,9 @@ final class RewriteTestsCommand extends Command
                     osName: $osName,
                     osVersion: $osVersion,
                     engineName: $engineName,
-                    compareEngine: $compareEngine,
-                    compareOs: $compareOs,
                 );
 
-                $compareWithMatomo = $compareOs && $compareEngine;
+                $compareWithMatomo = $compareOs || $compareEngine;
             }
 
             if ($compareWithMatomo) {
@@ -3585,14 +3583,13 @@ final class RewriteTestsCommand extends Command
      *
      * @throws void
      */
-    private function compareWithMatomo(string $osName, string $osVersion, string $engineName, bool $compareEngine, bool $compareOs): array
+    private function compareWithMatomo(string $osName, string $osVersion, string $engineName): array
     {
         $resultOs     = false;
         $resultEngine = false;
 
         if (
-            $compareOs
-            && in_array(
+            in_array(
                 $osName,
                 [
                     'harmony-os',
@@ -3781,8 +3778,7 @@ final class RewriteTestsCommand extends Command
         }
 
         if (
-            $compareEngine
-            && in_array(
+            in_array(
                 $engineName,
                 [
                     'blink',
