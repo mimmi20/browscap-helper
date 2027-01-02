@@ -81,12 +81,12 @@ use UaNormalizer\Normalizer\NormalizerChain;
 use UaNormalizer\NormalizerFactory;
 use UaRequest\Header\HeaderInterface;
 use UaRequest\RequestBuilder;
-use UaResult\Bits\Bits;
+use UaBits\Bits;
 use UaResult\Browser\Browser;
-use UaResult\Device\Architecture;
+use UaArchitecture\Architecture;
 use UaResult\Device\Device;
 use UaResult\Device\Display;
-use UaResult\Device\FormFactor;
+use UaFormFactor\FormFactor;
 use UaResult\Engine\Engine;
 use UaResult\Os\Os;
 use UaResult\Result\Result;
@@ -173,6 +173,10 @@ final class RewriteTestsCommand extends Command
     private const bool COMPARE_ALL = false;
 
     private const bool ADD_INTEGRATION_TESTS = false;
+
+    private const bool COMPARE_OS = true;
+
+    private const bool COMPARE_ENGINE = true;
 
     /** @var array<string, int> */
     private array $tests = [];
@@ -1310,26 +1314,26 @@ final class RewriteTestsCommand extends Command
             }
 
             $compareWithMatomo = self::COMPARE_ALL;
-            $resultOs          = self::COMPARE_ALL;
-            $resultEngine      = self::COMPARE_ALL;
+            $compareOs         = self::COMPARE_OS;
+            $compareEngine     = self::COMPARE_ENGINE;
 
             // @phpstan-ignore booleanNot.alwaysTrue
             if (!$compareWithMatomo) {
-                ['os' => $resultOs, 'engine' => $resultEngine] = $this->compareWithMatomo(
+                ['os' => $compareOs, 'engine' => $compareEngine] = $this->compareWithMatomo(
                     osName: $osName,
                     osVersion: $osVersion,
                     engineName: $engineName,
                 );
 
-                $compareWithMatomo = $resultOs && $resultEngine;
+                $compareWithMatomo = $compareOs || $compareEngine;
             }
 
             if ($compareWithMatomo) {
-                if ($resultOs) {
+                if ($compareOs) {
                     $checkedPlatforms[$osName][$osVersion]['checked'] = true;
                 }
 
-                if ($resultEngine) {
+                if ($compareEngine) {
                     $checkedEngines[$engineName][$engineVersion]['checked'] = true;
                 }
 
@@ -1346,6 +1350,8 @@ final class RewriteTestsCommand extends Command
                         messageLength: $messageLength,
                         counterDifferentFromMatomo: $counterDifferentFromMatomo,
                         resultChecks: $resultChecks,
+                        compareEngine: $compareEngine,
+                        compareOs: $compareOs,
                     );
                 } catch (UnexpectedValueException $e) {
                     ++$errors;
@@ -3043,6 +3049,8 @@ final class RewriteTestsCommand extends Command
         int &$messageLength,
         int &$counterDifferentFromMatomo,
         array &$resultChecks,
+        bool $compareEngine,
+        bool $compareOs,
     ): void {
         $inputMapper = new InputMapper();
 
@@ -3227,17 +3235,20 @@ final class RewriteTestsCommand extends Command
         $deviceTypeCheck  = $ddDeviceType->getType() !== $brDeviceType->getType()
             && $ddDeviceType !== DeviceType::Unknown;
 
-        $osNameCheck = $ddOsName !== null
+        $osNameCheck = $compareOs
+            && $ddOsName !== null
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsName ?? '')
             && mb_strtolower($ddOsName) !== mb_strtolower($brOsMName ?? '');
 
-        // $osVersionCheck     = $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        // $osVersionCheck     = $compareOs
+        //     && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
         //     !== $brOsVersion->getVersion(VersionInterface::IGNORE_MICRO)
         //     && $ddOsVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
         $osVersionCheck = false;
 
-        $engineNameCheck = $ddEngineName !== $brEngineName && $ddEngineName !== null;
-        // $engineVersionCheck = $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
+        $engineNameCheck = $compareEngine && $ddEngineName !== $brEngineName && $ddEngineName !== null;
+        // $engineVersionCheck = $compareEngine
+        //     && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
         //     !== $brEngineVersion->getVersion(VersionInterface::IGNORE_MICRO)
         //     && $ddEngineVersion->getVersion(VersionInterface::IGNORE_MICRO) !== null;
 
@@ -3283,7 +3294,7 @@ final class RewriteTestsCommand extends Command
                 '$engineVersionCheck' => !$engineVersionCheck,
                 '$clientNameCheck' => !$clientNameCheck,
                 '$clientVersionCheck' => !$clientVersionCheck,
-                //    '$clientTypeCheck' => !$clientTypeCheck,
+                // '$clientTypeCheck' => !$clientTypeCheck,
             ];
         } catch (Throwable $e) {
             $logger->error($e);
